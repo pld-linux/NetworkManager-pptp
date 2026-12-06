@@ -6,7 +6,7 @@ Summary:	NetworkManager VPN integration for PPTP
 Summary(pl.UTF-8):	Integracja NetworkManagera z protokołem PPTP
 Name:		NetworkManager-pptp
 Version:	1.2.12
-Release:	5
+Release:	6
 License:	GPL v2+
 Group:		X11/Applications
 Source0:	https://download.gnome.org/sources/NetworkManager-pptp/1.2/%{name}-%{version}.tar.xz
@@ -27,12 +27,12 @@ BuildRequires:	pkgconfig
 BuildRequires:	ppp-plugin-devel >= 3:2.4.5
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
-Requires:	NetworkManager >= 2:1.0.0
-Requires:	NetworkManager-gtk-lib >= 1.0.6
-Requires:	glib2 >= 1:2.34
-Requires:	gtk+3 >= 3.4
-Requires:	libsecret >= 0.18
-%requires_eq	ppp
+Requires:	NetworkManager%{?_isa} >= 2:1.0.0
+Requires:	NetworkManager-gtk-lib%{?_isa} >= 1.0.6
+Requires:	glib2%{?_isa} >= 1:2.34
+Requires:	gtk+3%{?_isa} >= 3.4
+Requires:	libsecret%{?_isa} >= 0.18
+%requires_eq_to	ppp%{?_isa} ppp-plugin-devel
 Requires:	pptp
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -75,12 +75,12 @@ rm -rf $RPM_BUILD_ROOT
 %files -f %{name}.lang
 %defattr(644,root,root,755)
 %doc AUTHORS NEWS README TODO
-%attr(755,root,root) %{_libdir}/NetworkManager/libnm-vpn-plugin-pptp.so
-%attr(755,root,root) %{_libdir}/NetworkManager/libnm-vpn-plugin-pptp-editor.so
+%{_libdir}/NetworkManager/libnm-vpn-plugin-pptp.so
+%{_libdir}/NetworkManager/libnm-vpn-plugin-pptp-editor.so
 %if %{with gtk4}
-%attr(755,root,root) %{_libdir}/NetworkManager/libnm-gtk4-vpn-plugin-pptp-editor.so
+%{_libdir}/NetworkManager/libnm-gtk4-vpn-plugin-pptp-editor.so
 %endif
-%attr(755,root,root) %{_libdir}/pppd/plugins/nm-pptp-pppd-plugin.so
+%{_libdir}/pppd/plugins/nm-pptp-pppd-plugin.so
 %attr(755,root,root) %{_libexecdir}/nm-pptp-auth-dialog
 %attr(755,root,root) %{_libexecdir}/nm-pptp-service
 %{_prefix}/lib/NetworkManager/VPN/nm-pptp-service.name
