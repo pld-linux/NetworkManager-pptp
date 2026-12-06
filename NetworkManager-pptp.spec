@@ -6,20 +6,20 @@ Summary:	NetworkManager VPN integration for PPTP
 Summary(pl.UTF-8):	Integracja NetworkManagera z protokołem PPTP
 Name:		NetworkManager-pptp
 Version:	1.2.12
-Release:	6
+Release:	7
 License:	GPL v2+
 Group:		X11/Applications
 Source0:	https://download.gnome.org/sources/NetworkManager-pptp/1.2/%{name}-%{version}.tar.xz
 # Source0-md5:	cde35b1d92b2a1f49118a59547be3e60
 URL:		https://wiki.gnome.org/Projects/NetworkManager
 BuildRequires:	NetworkManager-devel >= 2:1.2.0
-BuildRequires:	NetworkManager-gtk-lib-devel >= 1.2.0
 BuildRequires:	autoconf >= 2.59
 BuildRequires:	automake >= 1:1.9
 BuildRequires:	gettext-tools >= 0.19
 BuildRequires:	glib2-devel >= 1:2.34
 BuildRequires:	gtk+3-devel >= 3.4
 %{?with_gtk4:BuildRequires:	gtk4-devel >= 4.0}
+BuildRequires:	libnma-devel >= 1.2.0
 %{?with_gtk4:BuildRequires:	libnma-gtk4-devel >= 1.8.33}
 BuildRequires:	libsecret-devel >= 0.18
 BuildRequires:	libtool >= 2:2
@@ -28,9 +28,9 @@ BuildRequires:	ppp-plugin-devel >= 3:2.4.5
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 Requires:	NetworkManager%{?_isa} >= 2:1.0.0
-Requires:	NetworkManager-gtk-lib%{?_isa} >= 1.0.6
 Requires:	glib2%{?_isa} >= 1:2.34
 Requires:	gtk+3%{?_isa} >= 3.4
+Requires:	libnma%{?_isa} >= 1.2.0
 Requires:	libsecret%{?_isa} >= 0.18
 %requires_eq_to	ppp%{?_isa} ppp-plugin-devel
 Requires:	pptp
